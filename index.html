@@ -1,0 +1,4225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>膝适圈 - 中医体质辨识与热敷理疗护膝</title>
+    <style>/* ========================================
+   膝适圈 - 中医体质辨识与热敷理疗护膝
+   完整样式表
+   ======================================== */
+
+/* CSS变量定义 */
+:root {
+    --primary: #c45c26;
+    --primary-dark: #8b3a0f;
+    --primary-light: #f5d5a0;
+    --secondary: #1a365d;
+    --secondary-light: #2c5282;
+    --accent: #38a169;
+    --bg-primary: #fefcf7;
+    --bg-secondary: #faf6ed;
+    --bg-card: #ffffff;
+    --text-primary: #2d2418;
+    --text-secondary: #5a4a32;
+    --text-muted: #8b7355;
+    --border: #e8dcc8;
+    --shadow: rgba(45, 36, 24, 0.08);
+    --shadow-lg: rgba(45, 36, 24, 0.15);
+    --radius: 12px;
+    --radius-lg: 20px;
+    --transition: all 0.3s ease;
+    
+    /* 证型颜色 */
+    --color-ganshen: #8b6914;
+    --color-fenghan: #2b6cb0;
+    --color-xueyu: #9b2c2c;
+    --color-fengre: #c05621;
+}
+
+/* 全局重置 */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ========================================
+   导航栏
+   ======================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(254, 252, 247, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    box-shadow: 0 4px 20px var(--shadow);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.logo-text {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary);
+    background: var(--primary-light);
+}
+
+.nav-test-btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(196, 92, 38, 0.3);
+}
+
+.nav-test-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(196, 92, 38, 0.4);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.hamburger span {
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+/* ========================================
+   Section通用
+   ======================================== */
+.section {
+    display: none;
+    min-height: 100vh;
+    padding-top: 70px;
+}
+
+.section.active {
+    display: block;
+}
+
+.section-header {
+    text-align: center;
+    padding: 60px 0 40px;
+}
+
+.section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    border-radius: 2px;
+}
+
+.section-desc {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 16px auto 0;
+    line-height: 1.8;
+}
+
+/* 按钮样式 */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(196, 92, 38, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(196, 92, 38, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 11px 27px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-light);
+}
+
+.btn-lg {
+    padding: 16px 36px;
+    font-size: 17px;
+    border-radius: 30px;
+}
+
+.btn-xl {
+    padding: 18px 48px;
+    font-size: 19px;
+    border-radius: 30px;
+}
+
+.btn-small {
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-small:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ========================================
+   首页 Hero区域
+   ======================================== */
+.hero {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    padding: 60px 48px;
+    gap: 60px;
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-bg-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(196, 92, 38, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 58, 15, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(245, 213, 160, 0.1) 0%, transparent 70%);
+    z-index: 0;
+}
+
+.hero-content {
+    flex: 1;
+    z-index: 1;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary-light), rgba(245, 213, 160, 0.3));
+    color: var(--primary-dark);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    border: 1px solid rgba(196, 92, 38, 0.15);
+}
+
+.hero-title {
+    font-family: 'Noto Serif SC', serif;
+    margin-bottom: 20px;
+}
+
+.title-line-1 {
+    display: block;
+    font-size: 56px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+    letter-spacing: 4px;
+}
+
+.title-line-2 {
+    display: block;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 8px;
+    letter-spacing: 2px;
+}
+
+.hero-subtitle {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 36px;
+    max-width: 520px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 40px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+    font-family: 'Noto Serif SC', serif;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.hero-image {
+    flex: 0 0 420px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-showcase {
+    position: relative;
+    width: 100%;
+}
+
+.product-circle {
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff9f0, #f5e6d0);
+    box-shadow:
+        0 20px 60px rgba(196, 92, 38, 0.15),
+        inset 0 2px 20px rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.knee-illustration {
+    width: 200px;
+    height: 200px;
+}
+
+.floating-tags {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.float-tag {
+    position: absolute;
+    background: white;
+    padding: 6px 14px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    box-shadow: 0 4px 15px var(--shadow);
+    animation: tagFloat 4s ease-in-out infinite;
+}
+
+.tag-1 { top: 10%; left: -5%; animation-delay: 0s; }
+.tag-2 { top: 5%; right: -5%; animation-delay: 1s; }
+.tag-3 { bottom: 15%; left: -8%; animation-delay: 2s; }
+.tag-4 { bottom: 5%; right: -5%; animation-delay: 3s; }
+
+@keyframes tagFloat {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+/* ========================================
+   四种证型介绍区域
+   ======================================== */
+.patterns-section {
+    padding: 80px 0;
+    background: var(--bg-secondary);
+}
+
+.patterns-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.pattern-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.pattern-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    transition: var(--transition);
+}
+
+.pattern-ganshen::before { background: linear-gradient(90deg, #b7791f, #d4a017); }
+.pattern-fenghan::before { background: linear-gradient(90deg, #2b6cb0, #4299e1); }
+.pattern-xueyu::before { background: linear-gradient(90deg, #9b2c2c, #c53030); }
+.pattern-fengre::before { background: linear-gradient(90deg, #c05621, #dd6b20); }
+
+.pattern-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px var(--shadow-lg);
+}
+
+.pattern-icon {
+    font-size: 42px;
+    margin-bottom: 16px;
+}
+
+.pattern-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.pattern-subtypes {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.subtype {
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.yang-type { background: #fed7aa; color: #9a3412; }
+.yin-type { background: #fecaca; color: #991b1b; }
+.main-type { background: #dbeafe; color: #1e40af; }
+
+.pattern-brief {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.pattern-symptoms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.pattern-symptoms span {
+    background: var(--bg-secondary);
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.pattern-arrow {
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ========================================
+   产品亮点区域
+   ======================================== */
+.features-section {
+    padding: 80px 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid var(--border);
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px var(--shadow);
+}
+
+.feature-icon {
+    font-size: 44px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* ========================================
+   使用场景区域
+   ======================================== */
+.scenarios-section {
+    padding: 80px 0;
+    background: var(--bg-secondary);
+}
+
+.scenarios-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.scenario-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.scenario-item:hover {
+    box-shadow: 0 8px 24px var(--shadow);
+}
+
+.scenario-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+}
+
+.scenario-info h4 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.scenario-info p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* ========================================
+   CTA区域
+   ======================================== */
+.cta-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    text-align: center;
+}
+
+.cta-content h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 36px;
+    color: white;
+    margin-bottom: 16px;
+}
+
+.cta-content p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 32px;
+}
+
+.cta-section .btn-primary {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.cta-section .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   体质辨识页面
+   ======================================== */
+.test-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+}
+
+/* 步骤指示器 */
+.step-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 20px var(--shadow);
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.step.active .step-num,
+.step.completed .step-num {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+}
+
+.step.completed .step-num::after {
+    content: '✓';
+}
+
+.step-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.step.active .step-text {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.step-line {
+    width: 60px;
+    height: 2px;
+    background: var(--border);
+    margin: 0 12px;
+    margin-bottom: 22px;
+}
+
+.step.completed + .step-line,
+.step.active + .step-line {
+    background: var(--primary);
+}
+
+/* 步骤卡片 */
+.test-step {
+    display: none;
+}
+
+.test-step-active {
+    display: block;
+    animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.step-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: 0 4px 24px var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.step-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.step-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    line-height: 1.7;
+}
+
+/* 表单样式 */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.required {
+    color: #e53e3e;
+}
+
+.form-group input[type="text"],
+.form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    transition: var(--transition);
+    outline: none;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(196, 92, 38, 0.1);
+}
+
+.radio-group,
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.radio-label,
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 14px;
+}
+
+.radio-label:hover,
+.checkbox-label:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.radio-label input,
+.checkbox-label input {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+}
+
+.btn-next {
+    margin-top: 24px;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+}
+
+/* 问卷样式 */
+.questionnaire {
+    max-height: 480px;
+    overflow-y: auto;
+    padding-right: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-light) transparent;
+}
+
+.questionnaire::-webkit-scrollbar {
+    width: 6px;
+}
+
+.questionnaire::-webkit-scrollbar-thumb {
+    background: var(--primary-light);
+    border-radius: 3px;
+}
+
+.q-group {
+    margin-bottom: 28px;
+    padding: 20px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    border-left: 4px solid var(--primary);
+}
+
+.q-group[data-type="ganshen"] { border-left-color: #b7791f; }
+.q-group[data-type="fenghan"] { border-left-color: #2b6cb0; }
+.q-group[data-type="xueyu"] { border-left-color: #9b2c2c; }
+.q-group[data-type="fengre"] { border-left-color: #c05621; }
+
+.q-group-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.q-item {
+    margin-bottom: 16px;
+    padding: 12px;
+    background: var(--bg-card);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.q-item:hover {
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.q-subtype {
+    background: rgba(196, 92, 38, 0.04);
+    border: 1px dashed rgba(196, 92, 38, 0.2);
+}
+
+.q-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.q-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.option-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-secondary);
+}
+
+.option-label:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.option-label input {
+    accent-color: var(--primary);
+}
+
+.option-label:has(input:checked) {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* 生活习惯表单 */
+.lifestyle-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.lifestyle-group {
+    background: var(--bg-secondary);
+    padding: 24px;
+    border-radius: var(--radius);
+}
+
+.lifestyle-group h4 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+}
+
+.lq-item {
+    margin-bottom: 16px;
+}
+
+.lq-item > span {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.lq-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lq-options label {
+    padding: 8px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.lq-options label:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.lq-options label:has(input:checked) {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.lq-options label input {
+    display: none;
+}
+
+.lq-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lq-checkboxes label {
+    padding: 8px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.lq-checkboxes label:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.lq-checkboxes label:has(input:checked) {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.lq-checkboxes label input {
+    margin-right: 4px;
+}
+
+/* 步骤导航按钮 */
+.step-nav-btns {
+    display: flex;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.step-nav-btns button {
+    flex: 1;
+    padding: 14px;
+    font-size: 15px;
+    justify-content: center;
+}
+
+/* ========================================
+   结果展示页面
+   ======================================== */
+.result-container {
+    animation: fadeInUp 0.5s ease;
+}
+
+.result-header {
+    text-align: center;
+    padding: 40px 24px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: var(--radius-lg);
+    color: white;
+    margin-bottom: 24px;
+}
+
+.result-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.result-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.result-subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.result-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.result-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px var(--shadow);
+}
+
+.result-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+}
+
+.score-bar-container {
+    margin-bottom: 14px;
+}
+
+.score-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.score-bar-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.score-bar-value {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.score-bar-track {
+    height: 10px;
+    background: var(--bg-secondary);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.score-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 1s ease;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+}
+
+.score-bar-fill.ganshen-fill { background: linear-gradient(90deg, #b7791f, #f6e05e); }
+.score-bar-fill.fenghan-fill { background: linear-gradient(90deg, #2b6cb0, #63b3ed); }
+.score-bar-fill.xueyu-fill { background: linear-gradient(90deg, #9b2c2c, #fc8181); }
+.score-bar-fill.fengre-fill { background: linear-gradient(90deg, #c05621, #fbd38d); }
+
+.primary-result {
+    text-align: center;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(196, 92, 38, 0.06), rgba(245, 213, 160, 0.15));
+    border-radius: var(--radius);
+    border: 2px solid rgba(196, 92, 38, 0.2);
+    margin-top: 16px;
+}
+
+.primary-result-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.primary-result-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.primary-result-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.recommendation-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #1a365d, #2c5282);
+    color: white;
+    padding: 32px;
+    border-radius: var(--radius-lg);
+}
+
+.recommendation-card h3 {
+    color: white;
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.rec-product {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+}
+
+.rec-product-icon {
+    font-size: 48px;
+    flex-shrink: 0;
+}
+
+.rec-product-info h4 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.rec-product-info p {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.rec-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: #fbd38d;
+    margin-left: auto;
+}
+
+.tips-list {
+    list-style: none;
+}
+
+.tips-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.tips-list li:last-child {
+    border-bottom: none;
+}
+
+.tips-list li::before {
+    content: '✦';
+    color: #fbd38d;
+    flex-shrink: 0;
+}
+
+.result-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.result-actions button {
+    flex: 1;
+    justify-content: center;
+}
+
+/* ========================================
+   产品中心页面
+   ======================================== */
+.products-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+}
+
+.product-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.tab-btn {
+    padding: 12px 28px;
+    border: 2px solid var(--border);
+    border-radius: 25px;
+    background: white;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tab-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.product-tab-content {
+    display: none;
+}
+
+.product-tab-content.active {
+    display: block;
+    animation: fadeInUp 0.4s ease;
+}
+
+.product-detail-card {
+    display: flex;
+    gap: 40px;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: 0 4px 24px var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.premium-card {
+    border: 2px solid var(--secondary-light);
+}
+
+.product-detail-img {
+    flex: 0 0 320px;
+    position: relative;
+}
+
+.product-placeholder {
+    width: 300px;
+    height: 300px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #fff9f0, #f5e6d0);
+}
+
+.badge-premium {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+    color: white;
+    padding: 6px 16px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.product-detail-info {
+    flex: 1;
+}
+
+.product-detail-info h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.price-tag {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 24px;
+}
+
+.price-premium {
+    color: var(--secondary);
+}
+
+.product-features-list {
+    margin-bottom: 24px;
+}
+
+.pf-item {
+    padding: 8px 0;
+    font-size: 15px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.pf-item:last-child {
+    border-bottom: none;
+}
+
+.product-specs {
+    background: var(--bg-secondary);
+    padding: 20px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+}
+
+.spec-row {
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.spec-row span {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.btn-buy {
+    width: 100%;
+    padding: 16px;
+    font-size: 17px;
+}
+
+.btn-premium {
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+}
+
+/* 药芯卡片 */
+.medicine-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.medicine-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.medicine-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+}
+
+.med-ganshen::before { background: #b7791f; }
+.med-fenghan::before { background: #2b6cb0; }
+.med-xueyu::before { background: #9b2c2c; }
+.med-fengre::before { background: #c05621; }
+
+.medicine-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px var(--shadow);
+}
+
+.med-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.medicine-card h4 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.med-subtitle {
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.med-ingredients,
+.med-effect {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.med-price {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 16px 0 12px;
+}
+
+.combo-deal {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    text-align: center;
+    color: white;
+}
+
+.combo-inner h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.combo-inner p {
+    font-size: 16px;
+    margin-bottom: 20px;
+    opacity: 0.95;
+}
+
+.combo-inner strong {
+    font-size: 28px;
+    color: #fbd38d;
+}
+
+/* ========================================
+   养生知识页面
+   ======================================== */
+.knowledge-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+}
+
+.knowledge-categories {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.kc-btn {
+    padding: 8px 20px;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    background: white;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.kc-btn:hover,
+.kc-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.knowledge-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.knowledge-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px var(--shadow);
+}
+
+.kc-image {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+}
+
+.kc-img-1 { background: linear-gradient(135deg, #f6e05e, #d69e2e); }
+.kc-img-2 { background: linear-gradient(135deg, #b7791f, #975a16); }
+.kc-img-3 { background: linear-gradient(135deg, #38a169, #276749); }
+.kc-img-4 { background: linear-gradient(135deg, #4299e1, #2b6cb0); }
+.kc-img-5 { background: linear-gradient(135deg, #fc8181, #c53030); }
+.kc-img-6 { background: linear-gradient(135deg, #f6ad55, #dd6b20); }
+
+.kc-content {
+    padding: 24px;
+}
+
+.kc-content h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.kc-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.read-more {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   关于我们页面
+   ======================================== */
+.about-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+}
+
+.about-hero {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    padding: 80px 40px;
+    text-align: center;
+    color: white;
+    margin-bottom: 48px;
+}
+
+.about-hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.about-tagline {
+    font-size: 18px;
+    opacity: 0.9;
+    line-height: 1.8;
+}
+
+.about-intro {
+    margin-bottom: 48px;
+}
+
+.about-intro h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.about-intro p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    margin-bottom: 14px;
+}
+
+.mission-vision {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 56px;
+}
+
+.mv-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.mv-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px var(--shadow);
+}
+
+.mv-icon {
+    font-size: 44px;
+    margin-bottom: 16px;
+}
+
+.mv-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.mv-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.team-section,
+.advisors-section,
+.policy-section {
+    margin-bottom: 48px;
+}
+
+.team-section h2,
+.advisors-section h2,
+.policy-section h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.team-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.team-member {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 24px 16px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.team-member:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px var(--shadow);
+}
+
+.member-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 auto 14px;
+}
+
+.team-member h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.team-member p {
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.team-member span {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    display: block;
+}
+
+.advisors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.advisor-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.advisor-card:hover {
+    box-shadow: 0 8px 24px var(--shadow);
+}
+
+.advisor-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 auto 14px;
+}
+
+.advisor-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.advisor-title {
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 10px !important;
+}
+
+.advisor-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.policy-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.policy-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+}
+
+.policy-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.policy-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* ========================================
+   页脚
+   ======================================== */
+.footer {
+    background: #1a1612;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 60px 0 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.footer-logo .logo-icon {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+}
+
+.footer-logo .logo-text {
+    color: white;
+}
+
+.footer-brand p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.footer-slogan {
+    color: var(--primary-light) !important;
+    font-weight: 600;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--primary-light);
+}
+
+.footer-contact p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.footer-bottom {
+    padding: 24px 0;
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.disclaimer {
+    font-size: 12px !important;
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* ========================================
+   弹窗
+   ======================================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    max-width: 650px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-secondary);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: var(--transition);
+    z-index: 10;
+}
+
+.modal-close:hover {
+    background: #e53e3e;
+    color: white;
+}
+
+.modal-body {
+    padding: 40px;
+}
+
+.modal-body h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.modal-body h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 20px 0 10px;
+}
+
+.modal-body p,
+.modal-body li {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.modal-body ul {
+    padding-left: 20px;
+}
+
+/* ========================================
+   响应式设计
+   ======================================== */
+@media (max-width: 1024px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 24px;
+    }
+    
+    .hero-content {
+        order: 1;
+    }
+    
+    .hero-image {
+        order: 0;
+        flex: 0 0 auto;
+    }
+    
+    .product-circle {
+        width: 260px;
+        height: 260px;
+    }
+    
+    .knee-illustration {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .hero-buttons {
+        justify-content: center;
+    }
+    
+    .hero-stats {
+        justify-content: center;
+    }
+    
+    .patterns-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .result-main {
+        grid-template-columns: 1fr;
+    }
+    
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .mission-vision {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .product-detail-card {
+        flex-direction: column;
+    }
+    
+    .product-detail-img {
+        flex: 0 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--bg-primary);
+        flex-direction: column;
+        padding: 20px;
+        gap: 4px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 8px 24px var(--shadow);
+    }
+    
+    .nav-links.show {
+        display: flex;
+    }
+    
+    .nav-test-btn {
+        display: none;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .title-line-1 {
+        font-size: 40px;
+    }
+    
+    .title-line-2 {
+        font-size: 22px;
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .scenarios-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .knowledge-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .medicine-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .policy-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .advisors-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .step-card {
+        padding: 24px;
+    }
+    
+    .questionnaire {
+        max-height: 360px;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    
+    .product-placeholder {
+        width: 240px;
+        height: 240px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-stats {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    .btn-lg {
+        padding: 14px 28px;
+        font-size: 15px;
+    }
+    
+    .step-indicator {
+        padding: 12px;
+    }
+    
+    .step-text {
+        display: none;
+    }
+    
+    .step-line {
+        width: 30px;
+    }
+    
+    .q-options {
+        flex-direction: column;
+    }
+    
+    .option-label {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+    
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="showSection('home')">
+                <span class="logo-icon">☯</span>
+                <span class="logo-text">膝适圈</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home')" class="nav-link active">首页</a></li>
+                <li><a href="#" onclick="showSection('test')" class="nav-link">体质辨识</a></li>
+                <li><a href="#" onclick="showSection('products')" class="nav-link">产品中心</a></li>
+                <li><a href="#" onclick="showSection('knowledge')" class="nav-link">养生知识</a></li>
+                <li><a href="#" onclick="showSection('about')" class="nav-link">关于我们</a></li>
+            </ul>
+            <button class="nav-test-btn" onclick="showSection('test')">开始辨识</button>
+            <div class="hamburger" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页 -->
+    <section id="home" class="section active">
+        <!-- Hero区域 -->
+        <div class="hero">
+            <div class="hero-bg-pattern"></div>
+            <div class="hero-content">
+                <div class="hero-badge">基于中医体质辨证 · 模块化热敷理疗</div>
+                <h1 class="hero-title">
+                    <span class="title-line-1">膝适圈</span>
+                    <span class="title-line-2">智能热敷护膝 · 辨证施治</span>
+                </h1>
+                <p class="hero-subtitle">补益肝肾 · 温经散寒 · 祛湿通络 —— 为山城及全国湿冷地区量身定制的关节养护解决方案</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary btn-lg" onclick="showSection('test')">
+                        <span>🩺</span> 免费体质辨识
+                    </button>
+                    <button class="btn-secondary btn-lg" onclick="showSection('products')">
+                        <span>🛒</span> 了解产品
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">1亿+</span>
+                        <span class="stat-label">骨关节炎患者</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">801万</span>
+                        <span class="stat-label">重庆老年人口</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4种</span>
+                        <span class="stat-label">证型药芯适配</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="product-showcase">
+                    <div class="product-circle">
+                        <div class="knee-illustration">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="heatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#c45c26;stop-opacity:0.8"/>
+                                        <stop offset="100%" style="stop-color:#8b3a0f;stop-opacity:0.6"/>
+                                    </linearGradient>
+                                    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" style="stop-color:#f5d5a0;stop-opacity:0.9"/>
+                                        <stop offset="70%" style="stop-color:#c45c26;stop-opacity:0.4"/>
+                                        <stop offset="100%" style="stop-color:#c45c26;stop-opacity:0"/>
+                                    </radialGradient>
+                                </defs>
+                                <circle cx="100" cy="100" r="85" fill="url(#glowGrad)" opacity="0.7"/>
+                                <ellipse cx="100" cy="110" rx="55" ry="65" fill="#d4956b" stroke="#8b5a2b" stroke-width="3"/>
+                                <ellipse cx="100" cy="108" rx="48" ry="58" fill="#e8c4a0" stroke="#a0522d" stroke-width="1.5"/>
+                                <path d="M72 75 Q100 60 128 75 Q135 90 130 115 Q125 145 100 155 Q75 145 70 115 Q65 90 72 75Z" fill="url(#heatGrad)" opacity="0.35"/>
+                                <circle cx="88" cy="95" r="12" fill="#fff" opacity="0.15"/>
+                                <circle cx="112" cy="105" r="10" fill="#fff" opacity="0.15"/>
+                                <text x="100" y="185" text-anchor="middle" fill="#8b5a2b" font-size="14" font-weight="600">温热渗透</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="floating-tags">
+                        <span class="float-tag tag-1">艾草</span>
+                        <span class="float-tag tag-2">生姜</span>
+                        <span class="float-tag tag-3">川芎</span>
+                        <span class="float-tag tag-4">当归</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 四种证型介绍 -->
+        <div class="patterns-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">四大证型 · 对症调理</h2>
+                    <p class="section-desc">基于《中医体质分类与判定》标准，结合重庆地区高湿气候特点，精准辨证分型</p>
+                </div>
+                <div class="patterns-grid">
+                    <!-- 肝肾亏虚证 -->
+                    <div class="pattern-card pattern-ganshen" onclick="showPatternDetail('ganshen')">
+                        <div class="pattern-icon">🦴</div>
+                        <h3 class="pattern-name">肝肾亏虚证</h3>
+                        <div class="pattern-subtypes">
+                            <span class="subtype yang-type">偏阳虚</span>
+                            <span class="subtype yin-type">偏阴虚</span>
+                        </div>
+                        <p class="pattern-brief">发病缓慢，骨关节疼痛时轻时重，肌肉消瘦，腰膝酸软，关节屈伸不利</p>
+                        <div class="pattern-symptoms">
+                            <span>头晕目眩</span>
+                            <span>耳聋耳鸣</span>
+                            <span>头发脱落</span>
+                            <span>畏寒肢冷（阳）</span>
+                            <span>骨蒸潮热（阴）</span>
+                        </div>
+                        <div class="pattern-arrow">了解详情 →</div>
+                    </div>
+                    <!-- 风寒湿痹证 -->
+                    <div class="pattern-card pattern-fenghan" onclick="showPatternDetail('fenghan')">
+                        <div class="pattern-icon">❄️</div>
+                        <h3 class="pattern-name">风寒湿痹证</h3>
+                        <div class="pattern-subtypes">
+                            <span class="subtype main-type">主证型</span>
+                        </div>
+                        <p class="pattern-brief">肢体关节疼痛，腰脊酸胀，受累关节晨起僵硬，屈伸不利，肌肤麻木</p>
+                        <div class="pattern-symptoms">
+                            <span>得热痛减</span>
+                            <span>遇寒加剧</span>
+                            <span>苔白或腻</span>
+                            <span>脉弦滑</span>
+                            <span>活动痛甚</span>
+                        </div>
+                        <div class="pattern-arrow">了解详情 →</div>
+                    </div>
+                    <!-- 瘀血痹阻证 -->
+                    <div class="pattern-card pattern-xueyu" onclick="showPatternDetail('xueyu')">
+                        <div class="pattern-icon">🩸</div>
+                        <h3 class="pattern-name">瘀血痹阻证</h3>
+                        <div class="pattern-subtypes">
+                            <span class="subtype main-type">主证型</span>
+                        </div>
+                        <p class="pattern-brief">肢节刺痛，呈针刺刀割样疼痛，痛处固定拒按，夜间加剧</p>
+                        <div class="pattern-symptoms">
+                            <span>刺痛固定</span>
+                            <span>夜间加重</span>
+                            <span>舌紫黯</span>
+                            <span>瘀斑瘀点</span>
+                            <span>脉涩</span>
+                        </div>
+                        <div class="pattern-arrow">了解详情 →</div>
+                    </div>
+                    <!-- 风热湿痹证 -->
+                    <div class="pattern-card pattern-fengre" onclick="showPatternDetail('fengre')">
+                        <div class="pattern-icon">🔥</div>
+                        <h3 class="pattern-name">风热湿痹证</h3>
+                        <div class="pattern-subtypes">
+                            <span class="subtype main-type">主证型</span>
+                        </div>
+                        <p class="pattern-brief">关节灼痛，肿胀积液，得热痛剧，遇凉稍解</p>
+                        <div class="pattern-symptoms">
+                            <span>口干苦</span>
+                            <span>口渴欲饮</span>
+                            <span>溲赤便干</span>
+                            <span>舌红苔黄腻</span>
+                            <span>脉弦数</span>
+                        </div>
+                        <div class="pattern-arrow">了解详情 →</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 产品亮点 -->
+        <div class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">产品核心优势</h2>
+                    <p class="section-desc">传统中医药智慧与现代实用设计的完美融合</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🧬</div>
+                        <h3>体质定制</h3>
+                        <p>四种证型专属药芯配方，一人一方，对症调理</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌡️</div>
+                        <h3>智能温控</h3>
+                        <p>碳纤维加热片+MCU温控系统，误差±1℃，安全恒温</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h3>模块替换</h3>
+                        <p>可拆卸中药药芯，定期更换，持续有效</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>双版本可选</h3>
+                        <p>基础款99元起平价普惠，升级款智能温控专业强效</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏔️</div>
+                        <h3>地域适配</h3>
+                        <p>专为重庆高湿阴冷山地环境设计，针对性更强</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>安全可靠</h3>
+                        <p>多重过热保护，符合医疗器械安全标准</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 使用场景 -->
+        <div class="scenarios-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">多场景适用</h2>
+                    <p class="section-desc">日常通勤、居家休养、中老年保健、运动康复全覆盖</p>
+                </div>
+                <div class="scenarios-list">
+                    <div class="scenario-item">
+                        <div class="scenario-icon">👴</div>
+                        <div class="scenario-info">
+                            <h4>中老年保健</h4>
+                            <p>针对骨关节炎、膝关节炎的日常养护，缓解慢性疼痛</p>
+                        </div>
+                    </div>
+                    <div class="scenario-item">
+                        <div class="scenario-icon">💼</div>
+                        <div class="scenario-info">
+                            <h4>户外工作者</h4>
+                            <p>重庆山地地形爬坡上坎，膝关节高负荷人群的防护利器</p>
+                        </div>
+                    </div>
+                    <div class="scenario-item">
+                        <div class="scenario-icon">🏃</div>
+                        <div class="scenario-info">
+                            <h4>运动爱好者</h4>
+                            <p>运动后恢复、预防运动损伤，促进血液循环</p>
+                        </div>
+                    </div>
+                    <div class="scenario-item">
+                        <div class="scenario-icon">🏠</div>
+                        <div class="scenario-info">
+                            <h4>居家休养</h4>
+                            <p>术后康复、慢性病调理，居家即可享受专业理疗</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA区域 -->
+        <div class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>立即开始您的体质辨识之旅</h2>
+                    <p>免费测试，获取个性化调理方案和产品推荐</p>
+                    <button class="btn-primary btn-xl" onclick="showSection('test')">开始免费辨识 →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 体质辨识页面 -->
+    <section id="test" class="section">
+        <div class="test-container">
+            <!-- 步骤指示器 -->
+            <div class="step-indicator" id="stepIndicator">
+                <div class="step active" data-step="1"><span class="step-num">1</span><span class="step-text">基本信息</span></div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2"><span class="step-num">2</span><span class="step-text">症状评估</span></div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3"><span class="step-num">3</span><span class="step-text">生活习惯</span></div>
+                <div class="step-line"></div>
+                <div class="step" data-step="4"><span class="step-num">4</span><span class="step-text">辨识结果</span></div>
+            </div>
+
+            <!-- 步骤1：基本信息 -->
+            <div class="test-step test-step-active" id="step1">
+                <div class="step-card">
+                    <h2 class="step-title">基本信息采集</h2>
+                    <p class="step-desc">请填写您的基本信息，帮助我们更准确地判断您的体质类型</p>
+                    <form class="info-form" onsubmit="return false;">
+                        <div class="form-group">
+                            <label>姓名 <span class="required">*</span></label>
+                            <input type="text" id="userName" placeholder="请输入您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label>性别 <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="gender" value="male" required> 男</label>
+                                <label class="radio-label"><input type="radio" name="gender" value="female"> 女</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>年龄 <span class="required">*</span></label>
+                            <select id="userAge" required>
+                                <option value="">请选择年龄段</option>
+                                <option value="18-30">18-30岁</option>
+                                <option value="31-40">31-40岁</option>
+                                <option value="41-50">41-50岁</option>
+                                <option value="51-60">51-60岁</option>
+                                <option value="61-70">61-70岁</option>
+                                <option value="71+">71岁以上</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>所在地区</label>
+                            <select id="userRegion">
+                                <option value="">请选择地区</option>
+                                <option value="chongqing" selected>重庆市</option>
+                                <option value="sichuan">四川省</option>
+                                <option value="guizhou">贵州省</option>
+                                <option value="yunnan">云南省</option>
+                                <option value="hunan">湖南省</option>
+                                <option value="hubei">湖北省</option>
+                                <option value="other">其他地区</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>主要不适部位</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label"><input type="checkbox" name="bodyPart" value="left_knee"> 左膝</label>
+                                <label class="checkbox-label"><input type="checkbox" name="bodyPart" value="right_knee"> 右膝</label>
+                                <label class="checkbox-label"><input type="checkbox" name="bodyPart" value="waist"> 腰部</label>
+                                <label class="checkbox-label"><input type="checkbox" name="bodyPart" value="other_joint"> 其他关节</label>
+                            </div>
+                        </div>
+                    </form>
+                    <button class="btn-primary btn-next" onclick="goToStep(2)">下一步 →</button>
+                </div>
+            </div>
+
+            <!-- 步骤2：症状评估 -->
+            <div class="test-step" id="step2">
+                <div class="step-card">
+                    <h2 class="step-title">症状自评问卷</h2>
+                    <p class="step-desc">请根据您近一个月的身体状况，选择最符合的选项（没有=1分，总是=5分）</p>
+                    
+                    <div class="questionnaire" id="questionnaire">
+                        <!-- 肝肾亏虚证问题组 -->
+                        <div class="q-group" data-type="ganshen">
+                            <div class="q-group-title">【肝肾亏虚相关】</div>
+                            
+                            <div class="q-item" data-qid="gs1">
+                                <div class="q-text">1. 您是否感到骨关节疼痛时轻时重？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="gs1" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="gs1" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="gs1" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="gs1" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="gs1" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="gs2">
+                                <div class="q-text">2. 您是否有腰膝酸软的感觉？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="gs2" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="gs2" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="gs2" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="gs2" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="gs2" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="gs3">
+                                <div class="q-text">3. 您是否感到肌肉消瘦、乏力？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="gs3" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="gs3" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="gs3" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="gs3" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="gs3" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="gs4">
+                                <div class="q-text">4. 您是否有关节屈伸不利、活动受限的感觉？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="gs4" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="gs4" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="gs4" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="gs4" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="gs4" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="gs5">
+                                <div class="q-text">5. 您是否有头晕目眩的症状？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="gs5" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="gs5" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="gs5" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="gs5" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="gs5" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="gs6">
+                                <div class="q-text">6. 您是否有耳聋耳鸣的情况？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="gs6" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="gs6" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="gs6" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="gs6" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="gs6" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="gs7">
+                                <div class="q-text">7. 您是否有头发脱落增多的情况？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="gs7" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="gs7" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="gs7" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="gs7" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="gs7" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item q-subtype" data-qid="gs_yang">
+                                <div class="q-text">【偏阳虚】您是否畏寒肢冷、手脚冰凉？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="gs_yang" value="1"> 没有</label>
+                                    <label class="option-label"><input type="radio" name="gs_yang" value="2"> 偶尔</label>
+                                    <label class="option-label"><input type="radio" name="gs_yang" value="3"> 有时</label>
+                                    <label class="option-label"><input type="radio" name="gs_yang" value="4"> 经常</label>
+                                    <label class="option-label"><input type="radio" name="gs_yang" value="5"> 总是</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item q-subtype" data-qid="gs_yin">
+                                <div class="q-text">【偏阴虚】您是否有骨蒸潮热、心烦口干？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="gs_yin" value="1"> 没有</label>
+                                    <label class="option-label"><input type="radio" name="gs_yin" value="2"> 偶尔</label>
+                                    <label class="option-label"><input type="radio" name="gs_yin" value="3"> 有时</label>
+                                    <label class="option-label"><input type="radio" name="gs_yin" value="4"> 经常</label>
+                                    <label class="option-label"><input type="radio" name="gs_yin" value="5"> 总是</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 风寒湿痹证问题组 -->
+                        <div class="q-group" data-type="fenghan">
+                            <div class="q-group-title">【风寒湿痹相关】</div>
+                            
+                            <div class="q-item" data-qid="fh1">
+                                <div class="q-text">8. 您的肢体关节是否有疼痛感？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="fh1" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="fh1" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="fh1" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="fh1" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="fh1" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="fh2">
+                                <div class="q-text">9. 您是否有腰脊酸胀的感觉？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="fh2" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="fh2" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="fh2" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="fh2" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="fh2" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="fh3">
+                                <div class="q-text">10. 受累关节是否有晨起僵硬的情况？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="fh3" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="fh3" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="fh3" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="fh3" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="fh3" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="fh4">
+                                <div class="q-text">11. 关节局部皮色是否不红、触之不热？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="fh4" value="1"> 否(1分)</label>
+                                    <label class="option-label"><input type="radio" name="fh4" value="2"> 偶尔(2分)</label>
+                                    <label class="option-label"><input type="radio" name="fh4" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="fh4" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="fh4" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="fh5">
+                                <div class="q-text">12. 疼痛是否得热痛减、遇寒加剧？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="fh5" value="1"> 不明显(1分)</label>
+                                    <label class="option-label"><input type="radio" name="fh5" value="2"> 略有(2分)</label>
+                                    <label class="option-label"><input type="radio" name="fh5" value="3"> 明显(3分)</label>
+                                    <label class="option-label"><input type="radio" name="fh5" value="4"> 显著(4分)</label>
+                                    <label class="option-label"><input type="radio" name="fh5" value="5"> 非常明显(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="fh6">
+                                <div class="q-text">13. 活动时疼痛是否更甚？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="fh6" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="fh6" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="fh6" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="fh6" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="fh6" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 瘀血痹阻证问题组 -->
+                        <div class="q-group" data-type="xueyu">
+                            <div class="q-group-title">【瘀血痹阻相关】</div>
+                            
+                            <div class="q-item" data-qid="xy1">
+                                <div class="q-text">14. 关节疼痛是否呈针刺样或刀割样？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="xy1" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="xy1" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="xy1" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="xy1" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="xy1" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="xy2">
+                                <div class="q-text">15. 痛处是否固定、按压时疼痛加剧？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="xy2" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="xy2" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="xy2" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="xy2" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="xy2" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="xy3">
+                                <div class="q-text">16. 疼痛是否在夜间加剧？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="xy3" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="xy3" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="xy3" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="xy3" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="xy3" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="xy4">
+                                <div class="q-text">17. 关节是否反复发作、僵硬变形？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="xy4" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="xy4" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="xy4" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="xy4" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="xy4" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="xy5">
+                                <div class="q-text">18. 舌质是否紫黯或有瘀斑、瘀点？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="xy5" value="1"> 否(1分)</label>
+                                    <label class="option-label"><input type="radio" name="xy5" value="2"> 略有(2分)</label>
+                                    <label class="option-label"><input type="radio" name="xy5" value="3"> 明显(3分)</label>
+                                    <label class="option-label"><input type="radio" name="xy5" value="4"> 显著(4分)</label>
+                                    <label class="option-label"><input type="radio" name="xy5" value="5"> 非常明显(5分)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 风热湿痹证问题组 -->
+                        <div class="q-group" data-type="fengre">
+                            <div class="q-group-title">【风热湿痹相关】</div>
+                            
+                            <div class="q-item" data-qid="fr1">
+                                <div class="q-text">19. 关节是否有灼痛感？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="fr1" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="fr1" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="fr1" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="fr1" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="fr1" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="fr2">
+                                <div class="q-text">20. 关节是否有肿胀积液？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="fr2" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="fr2" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="fr2" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="fr2" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="fr2" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="fr3">
+                                <div class="q-text">21. 是否得热痛剧、遇凉稍解？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="fr3" value="1"> 不明显(1分)</label>
+                                    <label class="option-label"><input type="radio" name="fr3" value="2"> 略有(2分)</label>
+                                    <label class="option-label"><input type="radio" name="fr3" value="3"> 明显(3分)</label>
+                                    <label class="option-label"><input type="radio" name="fr3" value="4"> 显著(4分)</label>
+                                    <label class="option-label"><input type="radio" name="fr3" value="5"> 非常明显(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="fr4">
+                                <div class="q-text">22. 是否有口干苦、口渴欲饮？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="fr4" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="fr4" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="fr4" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="fr4" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="fr4" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="fr5">
+                                <div class="q-text">23. 小便是否色黄、大便干燥？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="fr5" value="1"> 没有(1分)</label>
+                                    <label class="option-label"><input type="radio" name="fr5" value="2"> 很少(2分)</label>
+                                    <label class="option-label"><input type="radio" name="fr5" value="3"> 有时(3分)</label>
+                                    <label class="option-label"><input type="radio" name="fr5" value="4"> 经常(4分)</label>
+                                    <label class="option-label"><input type="radio" name="fr5" value="5"> 总是(5分)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="q-item" data-qid="fr6">
+                                <div class="q-text">24. 舌质是否红、苔黄腻？</div>
+                                <div class="q-options">
+                                    <label class="option-label"><input type="radio" name="fr6" value="1"> 否(1分)</label>
+                                    <label class="option-label"><input type="radio" name="fr6" value="2"> 略有(2分)</label>
+                                    <label class="option-label"><input type="radio" name="fr6" value="3"> 明显(3分)</label>
+                                    <label class="option-label"><input type="radio" name="fr6" value="4"> 显著(4分)</label>
+                                    <label class="option-label"><input type="radio" name="fr6" value="5"> 非常明显(5分)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-nav-btns">
+                        <button class="btn-secondary" onclick="goToStep(1)">← 上一步</button>
+                        <button class="btn-primary btn-next" onclick="goToStep(3)">下一步 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 步骤3：生活习惯 -->
+            <div class="test-step" id="step3">
+                <div class="step-card">
+                    <h2 class="step-title">生活习惯评估</h2>
+                    <p class="step-desc">生活习惯对体质有重要影响，请如实选择</p>
+                    
+                    <div class="lifestyle-form">
+                        <div class="lifestyle-group">
+                            <h4>饮食习惯</h4>
+                            <div class="lq-item">
+                                <span>您平时的饮食口味偏好？</span>
+                                <div class="lq-options">
+                                    <label><input type="radio" name="diet_taste" value="light"> 清淡</label>
+                                    <label><input type="radio" name="diet_taste" value="spicy"> 偏辣</label>
+                                    <label><input type="radio" name="diet_taste" value="greasy"> 油腻</label>
+                                    <label><input type="radio" name="diet_taste" value="cold"> 生冷</label>
+                                </div>
+                            </div>
+                            <div class="lq-item">
+                                <span>您是否经常食用以下食物？（可多选）</span>
+                                <div class="lq-checkboxes">
+                                    <label><input type="checkbox" name="diet_food" value="ice_cold"> 冰镇饮品</label>
+                                    <label><input type="checkbox" name="diet_food" value="spicy_hotpot"> 火锅烧烤</label>
+                                    <label><input type="checkbox" name="diet_food" value="sweet_dessert"> 甜食甜品</label>
+                                    <label><input type="checkbox" name="diet_food" value="fried"> 油炸食品</label>
+                                    <label><input type="checkbox" name="diet_food" value="warm_soup"> 温热汤品</label>
+                                    <label><input type="checkbox" name="diet_food" value="herbal"> 养生药膳</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="lifestyle-group">
+                            <h4>作息习惯</h4>
+                            <div class="lq-item">
+                                <span>您通常几点入睡？</span>
+                                <div class="lq-options">
+                                    <label><input type="radio" name="sleep_time" value="before22"> 22点前</label>
+                                    <label><input type="radio" name="sleep_time" value="22_23"> 22-23点</label>
+                                    <label><input type="radio" name="sleep_time" value="23_24"> 23-24点</label>
+                                    <label><input type="radio" name="sleep_time" value="after24"> 24点后</label>
+                                </div>
+                            </div>
+                            <div class="lq-item">
+                                <span>睡眠质量如何？</span>
+                                <div class="lq-options">
+                                    <label><input type="radio" name="sleep_quality" value="good"> 很好</label>
+                                    <label><input type="radio" name="sleep_quality" value="normal"> 一般</label>
+                                    <label><input type="radio" name="sleep_quality" value="poor"> 较差</label>
+                                    <label><input type="radio" name="sleep_quality" value="insomnia"> 失眠</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="lifestyle-group">
+                            <h4>运动情况</h4>
+                            <div class="lq-item">
+                                <span>您每周的运动频率？</span>
+                                <div class="lq-options">
+                                    <label><input type="radio" name="exercise" value="daily"> 每天</label>
+                                    <label><input type="radio" name="exercise" value="3_5"> 3-5次/周</label>
+                                    <label><input type="radio" name="exercise" value="1_2"> 1-2次/周</label>
+                                    <label><input type="radio" name="exercise" value="rarely"> 几乎不运动</label>
+                                </div>
+                            </div>
+                            <div class="lq-item">
+                                <span>工作性质？</span>
+                                <div class="lq-options">
+                                    <label><input type="radio" name="work_type" value="sedentary"> 久坐办公</label>
+                                    <label><input type="radio" name="work_type" value="outdoor"> 户外劳作</label>
+                                    <label><input type="radio" name="work_type" value="physical"> 体力劳动</label>
+                                    <label><input type="radio" name="work_type" value="mixed"> 混合型</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="lifestyle-group">
+                            <h4>环境因素</h4>
+                            <div class="lq-item">
+                                <span>居住环境湿度如何？</span>
+                                <div class="lq-options">
+                                    <label><input type="radio" name="humidity" value="dry"> 干燥</label>
+                                    <label><input type="radio" name="humidity" value="normal"> 适中</label>
+                                    <label><input type="radio" name="humidity" value="humid"> 偏潮湿</label>
+                                    <label><input type="radio" name="humidity" value="very_humid"> 非常潮湿</label>
+                                </div>
+                            </div>
+                            <div class="lq-item">
+                                <span>冬季取暖方式？</span>
+                                <div class="lq-options">
+                                    <label><input type="radio" name="heating" value="ac_heating"> 空调暖气</label>
+                                    <label><input type="radio" name="heating" value="floor_heating"> 地暖</label>
+                                    <label><input type="radio" name="heating" value="electric_heater"> 电暖器</label>
+                                    <label><input type="radio" name="heating" value="none"> 无取暖</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-nav-btns">
+                        <button class="btn-secondary" onclick="goToStep(2)">← 上一步</button>
+                        <button class="btn-primary btn-next" onclick="calculateResult()">提交分析 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 步骤4：结果展示 -->
+            <div class="test-step" id="step4">
+                <div class="result-container" id="resultContainer">
+                    <!-- 结果将由JS动态生成 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品中心页面 -->
+    <section id="products" class="section">
+        <div class="products-container">
+            <div class="section-header">
+                <h2 class="section-title">产品中心</h2>
+                <p class="section-desc">根据您的体质类型，选择最适合的热敷理疗护膝</p>
+            </div>
+            
+            <div class="product-tabs">
+                <button class="tab-btn active" onclick="switchProductTab('basic')">基础款</button>
+                <button class="tab-btn" onclick="switchProductTab('premium')">升级款</button>
+                <button class="tab-btn" onclick="switchProductTab('medicine')">药芯系列</button>
+            </div>
+            
+            <div class="product-tab-content active" id="tab-basic">
+                <div class="product-detail-card">
+                    <div class="product-detail-img">
+                        <div class="product-placeholder basic-product">
+                            <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="150" cy="170" rx="80" ry="100" fill="#d4956b" stroke="#8b5a2b" stroke-width="4"/>
+                                <ellipse cx="150" cy="165" rx="68" ry="86" fill="#e8c4a0" stroke="#a0522d" stroke-width="2"/>
+                                <rect x="120" y="200" width="60" height="40" rx="8" fill="#c45c26" opacity="0.6"/>
+                                <text x="150" y="280" text-anchor="middle" fill="#8b5a2b" font-size="16" font-weight="600">基础款热敷护膝</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="product-detail-info">
+                        <h3>基础款 · 低温热敷护膝</h3>
+                        <div class="price-tag">¥99 - ¥129</div>
+                        <div class="product-features-list">
+                            <div class="pf-item">✓ 低温控温技术（40-45℃）</div>
+                            <div class="pf-item">✓ 标准药芯配置（通用型）</div>
+                            <div class="pf-item">✓ 人体工学贴合设计</div>
+                            <div class="pf-item">✓ 透气面料，舒适佩戴</div>
+                            <div class="pf-item">✓ 适合日常养护使用</div>
+                            <div class="pf-item">✓ USB供电，便携易用</div>
+                        </div>
+                        <div class="product-specs">
+                            <div class="spec-row"><span>材质：</span>医用级面料 + 碳纤维发热片</div>
+                            <div class="spec-row"><span>温度：</span>40-45℃ 恒温</div>
+                            <div class="spec-row"><span>功率：</span>≤10W 低功耗</div>
+                            <div class="spec-row"><span>适用：</span>日常养护、轻度不适</div>
+                        </div>
+                        <button class="btn-primary btn-buy">立即选购</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-tab-content" id="tab-premium">
+                <div class="product-detail-card premium-card">
+                    <div class="product-detail-img">
+                        <div class="product-placeholder premium-product">
+                            <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="premiumGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#1a365d"/>
+                                        <stop offset="100%" style="stop-color:#2c5282"/>
+                                    </linearGradient>
+                                </defs>
+                                <ellipse cx="150" cy="170" rx="82" ry="102" fill="url(#premiumGrad)" stroke="#1a365d" stroke-width="4"/>
+                                <ellipse cx="150" cy="165" rx="70" ry="87" fill="#2d3748" stroke="#4a5568" stroke-width="2"/>
+                                <rect x="105" y="195" width="90" height="50" rx="10" fill="#38a169" opacity="0.8"/>
+                                <circle cx="130" cy="220" r="6" fill="#68d391"/>
+                                <circle cx="150" cy="220" r="6" fill="#68d391"/>
+                                <circle cx="170" cy="220" r="6" fill="#68d391"/>
+                                <text x="150" y="278" text-anchor="middle" fill="#1a365d" font-size="16" font-weight="600">升级款·智能温控</text>
+                            </svg>
+                        </div>
+                        <div class="badge-premium">智能款</div>
+                    </div>
+                    <div class="product-detail-info">
+                        <h3>升级款 · 智能温控热敷护膝</h3>
+                        <div class="price-tag price-premium">¥159 - ¥199</div>
+                        <div class="product-features-list">
+                            <div class="pf-item">✓ MCU智能温控系统（误差±1℃）</div>
+                            <div class="pf-item">✓ 三档温度可调（42/46/50℃）</div>
+                            <div class="pf-item">✓ 可拆卸充电加热模块</div>
+                            <div class="pf-item">✓ 多重过热保护机制</div>
+                            <div class="pf-item">✓ 支持全部四类药芯</div>
+                            <div class="pf-item">✓ LED温度显示</div>
+                            <div class="pf-item">✓ 适合专业理疗使用</div>
+                        </div>
+                        <div class="product-specs">
+                            <div class="spec-row"><span>材质：</span>医用级面料 + 柔性碳纤维 + NTC传感器</div>
+                            <div class="spec-row"><span>温度：</span>三档可调 42/46/50℃</div>
+                            <div class="spec-row"><span>电池：</span>内置锂电池，续航4-6小时</div>
+                            <div class="spec-row"><span>适用：</span>专业理疗、中重度不适</div>
+                        </div>
+                        <button class="btn-primary btn-buy btn-premium">立即选购</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-tab-content" id="tab-medicine">
+                <div class="medicine-cards">
+                    <div class="medicine-card med-ganshen">
+                        <div class="med-icon">🦴</div>
+                        <h4>肝肾亏虚型药芯</h4>
+                        <div class="med-subtitle">补益肝肾 · 强筋壮骨</div>
+                        <div class="med-ingredients">
+                            <strong>主要成分：</strong>杜仲、牛膝、续断、熟地黄、桑寄生
+                        </div>
+                        <div class="med-effect">
+                            <strong>功效：</strong>滋补肝肾、强壮筋骨、缓解慢性关节疼痛
+                        </div>
+                        <div class="med-price">¥39 / 3片装</div>
+                        <button class="btn-small">选购</button>
+                    </div>
+                    
+                    <div class="medicine-card med-fenghan">
+                        <div class="med-icon">❄️</div>
+                        <h4>风寒湿痹型药芯</h4>
+                        <div class="med-subtitle">祛风散寒 · 除湿通络</div>
+                        <div class="med-ingredients">
+                            <strong>主要成分：</strong>艾草、生姜、独活、羌活、桂枝
+                        </div>
+                        <div class="med-effect">
+                            <strong>功效：</strong>祛风散寒、除湿通络、缓解寒性关节痛
+                        </div>
+                        <div class="med-price">¥39 / 3片装</div>
+                        <button class="btn-small">选购</button>
+                    </div>
+                    
+                    <div class="medicine-card med-xueyu">
+                        <div class="med-icon">🩸</div>
+                        <h4>瘀血痹阻型药芯</h4>
+                        <div class="med-subtitle">活血化瘀 · 通经止痛</div>
+                        <div class="med-ingredients">
+                            <strong>主要成分：</strong>川芎、红花、乳香、没药、延胡索
+                        </div>
+                        <div class="med-effect">
+                            <strong>功效：</strong>活血化瘀、通经止痛、改善局部循环
+                        </div>
+                        <div class="med-price">¥39 / 3片装</div>
+                        <button class="btn-small">选购</button>
+                    </div>
+                    
+                    <div class="medicine-card med-fengre">
+                        <div class="med-icon">🔥</div>
+                        <h4>风热湿痹型药芯</h4>
+                        <div class="med-subtitle">清热利湿 · 祛风通络</div>
+                        <div class="med-ingredients">
+                            <strong>主要成分：</strong>忍冬藤、薏苡仁、苍术、黄柏、防己
+                        </div>
+                        <div class="med-effect">
+                            <strong>功效：</strong>清热利湿、祛风通络、缓解红肿热痛
+                        </div>
+                        <div class="med-price">¥39 / 3片装</div>
+                        <button class="btn-small">选购</button>
+                    </div>
+                </div>
+                
+                <div class="combo-deal">
+                    <div class="combo-inner">
+                        <h3>🎁 超值套餐</h3>
+                        <p>护膝主机 + 任意2包药芯 = <strong>¥159</strong>（原价¥208起）</p>
+                        <button class="btn-primary">查看套餐详情</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 养生知识页面 -->
+    <section id="knowledge" class="section">
+        <div class="knowledge-container">
+            <div class="section-header">
+                <h2 class="section-title">养生知识</h2>
+                <p class="section-desc">传承中医智慧，守护关节健康</p>
+            </div>
+            
+            <div class="knowledge-categories">
+                <button class="kc-btn active" onclick="filterKnowledge('all')">全部</button>
+                <button class="kc-btn" onclick="filterKnowledge('constitution')">体质科普</button>
+                <button class="kc-btn" onclick="filterKnowledge('diet')">食疗养生</button>
+                <button class="kc-btn" onclick="filterKnowledge('exercise')">运动康复</button>
+                <button class="kc-btn" onclick="filterKnowledge('daily')">日常护理</button>
+            </div>
+            
+            <div class="knowledge-grid">
+                <article class="knowledge-card" data-category="constitution">
+                    <div class="kc-image kc-img-1"></div>
+                    <div class="kc-content">
+                        <h3>什么是中医体质辨识？</h3>
+                        <p>中医体质辨识是基于中医理论，通过望闻问切等方法，对人体体质状态进行分类判定的过程。不同体质的人对疾病的易感性、发病倾向和预后转归各不相同...</p>
+                        <a href="#" class="read-more">阅读全文 →</a>
+                    </div>
+                </article>
+                
+                <article class="knowledge-card" data-category="constitution">
+                    <div class="kc-image kc-img-2"></div>
+                    <div class="kc-content">
+                        <h3>四大证型的鉴别要点</h3>
+                        <p>肝肾亏虚证以慢性病程、腰膝酸软为特点；风寒湿痹证以得热痛减、遇寒加剧为核心；瘀血痹阻证以刺痛固定、夜间加重为特征；风热湿痹证以灼痛红肿、得热痛剧为标志...</p>
+                        <a href="#" class="read-more">阅读全文 →</a>
+                    </div>
+                </article>
+                
+                <article class="knowledge-card" data-category="diet">
+                    <div class="kc-image kc-img-3"></div>
+                    <div class="kc-content">
+                        <h3>重庆高湿环境下的饮食调理</h3>
+                        <p>重庆地区年平均相对湿度在70%-80%之间，高湿环境容易导致体内湿邪积聚。建议多食用健脾祛湿的食物，如薏米、赤小豆、山药等...</p>
+                        <a href="#" class="read-more">阅读全文 →</a>
+                    </div>
+                </article>
+                
+                <article class="knowledge-card" data-category="exercise">
+                    <div class="kc-image kc-img-4"></div>
+                    <div class="kc-content">
+                        <h3>膝关节友好的运动方式</h3>
+                        <p>对于膝关节不适的人群，推荐低冲击的有氧运动，如游泳、骑自行车、太极拳等。避免深蹲、爬山、长时间跪姿等增加膝关节负荷的动作...</p>
+                        <a href="#" class="read-more">阅读全文 →</a>
+                    </div>
+                </article>
+                
+                <article class="knowledge-card" data-category="daily">
+                    <div class="kc-image kc-img-5"></div>
+                    <div class="kc-content">
+                        <h3>膝周穴位按摩指南</h3>
+                        <p>膝周重要穴位包括：犊鼻穴（外膝眼）、内膝眼、血海穴、足三里穴、阳陵泉穴。每日按摩这些穴位可以促进局部血液循环，缓解关节疼痛...</p>
+                        <a href="#" class="read-more">阅读全文 →</a>
+                    </div>
+                </article>
+                
+                <article class="knowledge-card" data-category="daily">
+                    <div class="kc-image kc-img-6"></div>
+                    <div class="kc-content">
+                        <h3>热敷的正确方法与注意事项</h3>
+                        <p>热敷时应注意温度控制在40-50℃之间，每次20-30分钟为宜。急性损伤期（48小时内）不宜热敷，应先冰敷消肿。热敷后注意保暖，避免受风寒侵袭...</p>
+                        <a href="#" class="read-more">阅读全文 →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们页面 -->
+    <section id="about" class="section">
+        <div class="about-container">
+            <div class="about-hero">
+                <div class="about-hero-content">
+                    <h1>关于膝适圈</h1>
+                    <p class="about-tagline">回归中医"治未病"的古老智慧<br>将传统中医药精华与现代可穿戴科技深度融合</p>
+                </div>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-intro">
+                    <h2>项目简介</h2>
+                    <p>本项目聚焦于重庆地区高湿气候下的一个普遍健康痛点——多数人群因环境湿气侵袭而引发的膝关节炎疼痛，并为此针对性研发了<strong>中医药热敷护膝</strong>。</p>
+                    <p>产品以传统中医<strong>"补益肝肾、温经散寒、祛湿通络"</strong>理论为核心，精选艾草、生姜、川芎等多味道地中药材配伍，结合现代热敷技术与人体工学设计，既能通过持续温和热力促进局部血液循环，又能让中药有效成分渗透肌理。</p>
+                </div>
+                
+                <div class="mission-vision">
+                    <div class="mv-card">
+                        <div class="mv-icon">🎯</div>
+                        <h3>使命</h3>
+                        <p>为山城及全国湿冷地区的中老年人群提供安全、便捷、个性化的关节养护解决方案</p>
+                    </div>
+                    <div class="mv-card">
+                        <div class="mv-icon">🔭</div>
+                        <h3>愿景</h3>
+                        <p>打造中国领先的中医外治康养品牌，让传统中医药智慧惠及每一个家庭</p>
+                    </div>
+                    <div class="mv-card">
+                        <div class="mv-icon">💎</div>
+                        <h3>价值观</h3>
+                        <p>传统智慧 · 现代科技 · 以人为本 · 守正创新</p>
+                    </div>
+                </div>
+                
+                <div class="team-section">
+                    <h2>团队介绍</h2>
+                    <p class="team-desc">本项目8人团队专业高度互补、权责分工明晰、协作稳定高效</p>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="member-avatar">卢</div>
+                            <h4>卢思源</h4>
+                            <p>资源开发部</p>
+                            <span>统筹校企合作、院校导师、康养机构全渠道资源对接</span>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">彭</div>
+                            <h4>彭思芮</h4>
+                            <p>资源开发部</p>
+                            <span>完成中老年康养需求摸排、行业竞品深度调研</span>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">李</div>
+                            <h4>李佳颖</h4>
+                            <p>视觉答辩部</p>
+                            <span>全程负责中医理疗项目视觉体系搭建</span>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">何</div>
+                            <h4>何伊蕾</h4>
+                            <p>项目运营部</p>
+                            <span>牵头热敷护膝中药组方配伍、产品打样迭代</span>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">张</div>
+                            <h4>张嘉晶</h4>
+                            <p>项目运营部</p>
+                            <span>落地社区义诊试点、线上线下场景长效运维</span>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">秦</div>
+                            <h4>秦治渝</h4>
+                            <p>财务管理部</p>
+                            <span>统筹项目预算核算、生产成本管控</span>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">黄</div>
+                            <h4>黄译漾</h4>
+                            <p>市场营销部</p>
+                            <span>主导中老年骨关节人群实地走访调研</span>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">魏</div>
+                            <h4>魏晓润</h4>
+                            <p>市场营销部</p>
+                            <span>负责康养科普宣传、短视频内容运营</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="advisors-section">
+                    <h2>指导专家与顾问</h2>
+                    <div class="advisors-grid">
+                        <div class="advisor-card">
+                            <div class="advisor-avatar">梁</div>
+                            <h4>梁冰雪</h4>
+                            <p class="advisor-title">学术指导专家</p>
+                            <p>校内针灸推拿专业骨干教师，深耕中医药理疗、经络穴位辨证领域多年</p>
+                        </div>
+                        <div class="advisor-card">
+                            <div class="advisor-avatar">冼</div>
+                            <h4>冼华</h4>
+                            <p class="advisor-title">学术指导专家</p>
+                            <p>针灸推拿专业教师，具备丰富教研与科创赛事指导经验</p>
+                        </div>
+                        <div class="advisor-card">
+                            <div class="advisor-avatar">黄</div>
+                            <h4>黄思琴</h4>
+                            <p class="advisor-title">专项项目顾问</p>
+                            <p>校内中医药方向资深教研专家，提供全流程策略指导</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="policy-section">
+                    <h2>政策支持</h2>
+                    <div class="policy-cards">
+                        <div class="policy-card">
+                            <h4>《"健康中国2030"规划纲要》</h4>
+                            <p>明确支持中医药特色健康产品研发</p>
+                        </div>
+                        <div class="policy-card">
+                            <h4>《中医药发展战略规划纲要》</h4>
+                            <p>鼓励中医药创新产品研发与推广</p>
+                        </div>
+                        <div class="policy-card">
+                            <h4>重庆市推动中医药产业融合创新发展行动计划</h4>
+                            <p>到2027年全市中药材种植和中药加工产值超过430亿元</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">☯</span>
+                        <span class="logo-text">膝适圈</span>
+                    </div>
+                    <p>基于中医体质辨证的模块化热敷理疗护膝</p>
+                    <p class="footer-slogan">补益肝肾 · 温经散寒 · 祛湿通络</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速导航</h4>
+                    <ul>
+                        <li><a href="#" onclick="showSection('home')">首页</a></li>
+                        <li><a href="#" onclick="showSection('test')">体质辨识</a></li>
+                        <li><a href="#" onclick="showSection('products')">产品中心</a></li>
+                        <li><a href="#" onclick="showSection('knowledge')">养生知识</a></li>
+                        <li><a href="#" onclick="showSection('about')">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>产品信息</h4>
+                    <ul>
+                        <li><a href="#">基础款护膝</a></li>
+                        <li><a href="#">升级款护膝</a></li>
+                        <li><a href="#">药芯系列</a></li>
+                        <li><a href="#">超值套餐</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p>📍 重庆市</p>
+                    <p>📧 contact@xishiquan.com</p>
+                    <p>📱 400-XXX-XXXX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 膝适圈团队 · 中医体质辨识与热敷理疗护膝项目</p>
+                <p class="disclaimer">本网站提供的体质辨识结果仅供参考，不构成医疗诊断建议。如有健康问题请咨询专业医师。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 证型详情弹窗 -->
+    <div class="modal-overlay" id="patternModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-body" id="modalBody">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+
+    <script>/* ========================================
+   膝适圈 - 中医体质辨识与热敷理疗护膝
+   完整JavaScript交互逻辑
+   ======================================== */
+
+// ========================================
+// 全局状态管理
+// ========================================
+const AppState = {
+    currentStep: 1,
+    totalSteps: 4,
+    userInfo: {},
+    symptomScores: {},
+    lifestyleData: {},
+    result: null
+};
+
+// 证型知识库
+const PatternKnowledge = {
+    ganshen: {
+        name: '肝肾亏虚证',
+        icon: '🦴',
+        color: '#b7791f',
+        description: '发病缓慢，骨关节疼痛时轻时重，肌肉消瘦，腰膝酸软，关节屈伸不利，肢体的麻痹，活动受限。',
+        subtypes: {
+            yang: {
+                name: '偏阳虚',
+                symptoms: ['畏寒肢冷', '阳痿早泄', '遗精', '舌淡', '苔薄', '脉沉缓'],
+                treatment: '温补肝肾、强筋壮骨',
+                medicine: '杜仲、牛膝、续断、熟地黄、桑寄生、淫羊藿、肉苁蓉'
+            },
+            yin: {
+                name: '偏阴虚',
+                symptoms: ['骨蒸潮热', '心烦口干', '失眠多梦', '舌红', '少苔', '脉细数'],
+                treatment: '滋阴补肾、清热除烦',
+                medicine: '熟地黄、山茱萸、山药、枸杞子、女贞子、墨旱莲'
+            }
+        },
+        commonSymptoms: ['头晕目眩', '耳聋耳鸣', '头发脱落'],
+        lifestyleTips: [
+            '避免过度劳累，保证充足睡眠',
+            '饮食宜清淡营养，多吃黑色食物（黑芝麻、黑豆、黑木耳）',
+            '适当进行太极拳、八段锦等温和运动',
+            '注意腰部和膝部保暖',
+            '避免久坐久站，定时活动关节'
+        ],
+        dietTips: [
+            '推荐：核桃、黑芝麻、枸杞、山药、桑葚、牛肉、羊肉',
+            '忌口：辛辣刺激、生冷寒凉、过度饮酒',
+            '食疗方：杜仲牛膝猪腰汤、枸杞菊花茶'
+        ],
+        productRecommendation: {
+            basic: '基础款 + 肝肾亏虚型药芯',
+            premium: '升级款智能温控 + 肝肾亏虚型药芯（效果更佳）',
+            price: '¥99-¥199'
+        }
+    },
+    fenghan: {
+        name: '风寒湿痹证',
+        icon: '❄️',
+        color: '#2b6cb0',
+        description: '肢体关节疼痛，腰脊酸胀，受累关节晨起僵硬，屈伸不利，肌肤麻木，局部皮色不红，触之不热，得热痛减，遇寒加剧，活动时疼痛更甚。',
+        subtypes: null,
+        commonSymptoms: ['关节疼痛', '腰脊酸胀', '晨起僵硬', '肌肤麻木', '得热痛减', '遇寒加剧', '苔白或腻', '脉弦滑或沉缓'],
+        lifestyleTips: [
+            '特别注意关节保暖，避免受风寒湿邪侵袭',
+            '阴雨天提前做好防护措施',
+            '居住环境保持干燥通风',
+            '可用热水袋或热敷产品局部保暖',
+            '避免长时间处于空调直吹环境'
+        ],
+        dietTips: [
+            '推荐：生姜、葱白、羊肉、桂枝汤、薏米红豆粥',
+            '忌口：生冷冰镇食品、凉性水果过量食用',
+            '食疗方：姜枣红糖水、独活寄生汤加减'
+        ],
+        productRecommendation: {
+            basic: '基础款 + 风寒湿痹型药芯',
+            premium: '升级款智能温控 + 风寒湿痹型药芯（三档温控更舒适）',
+            price: '¥99-¥199'
+        }
+    },
+    xueyu: {
+        name: '瘀血痹阻证',
+        icon: '🩸',
+        color: '#9b2c2c',
+        description: '肢节刺痛，呈针刺刀割样疼痛，或挚痛，痛处固定拒按，夜间加剧，关节活动受限，反复发作，骨关节僵硬变形。',
+        subtypes: null,
+        commonSymptoms: ['肢节刺痛', '针刺刀割样疼痛', '痛处固定拒按', '夜间加剧', '关节活动受限', '反复发作', '骨关节僵硬变形', '舌紫黯或有瘀斑瘀点', '脉涩'],
+        lifestyleTips: [
+            '避免关节部位受压和外伤',
+            '适当进行活血化瘀的按摩',
+            '保持情绪舒畅，避免气滞血瘀',
+            '规律作息，避免熬夜加重血瘀',
+            '可配合艾灸促进局部血液循环'
+        ],
+        dietTips: [
+            '推荐：山楂、玫瑰花茶、黑木耳、洋葱、三七粉',
+            '忌口：高脂肪、高糖食物，以免血液黏稠度增加',
+            '食疗方：山楂红糖水、丹参红花茶'
+        ],
+        productRecommendation: {
+            basic: '基础款 + 瘀血痹阻型药芯',
+            premium: '升级款智能温控 + 瘀血痹阻型药芯（持续恒温促循环）',
+            price: '¥99-¥199'
+        }
+    },
+    fengre: {
+        name: '风热湿痹证',
+        icon: '🔥',
+        color: '#c05621',
+        description: '关节灼痛，肿胀积液，得热痛剧，遇凉稍解，口干苦，口渴欲饮，溲赤便干，舌红苔黄腻，脉弦数。',
+        subtypes: null,
+        commonSymptoms: ['关节灼痛', '肿胀积液', '得热痛剧', '遇凉稍解', '口干苦', '口渴欲饮', '溲赤便干', '舌红苔黄腻', '脉弦数'],
+        lifestyleTips: [
+            '急性期以休息为主，减少关节负重',
+            '避免热敷过热，温度控制在40-45℃',
+            '居住环境宜凉爽干燥',
+            '多饮水，促进代谢',
+            '待急性炎症缓解后再进行热敷理疗'
+        ],
+        dietTips: [
+            '推荐：绿豆汤、冬瓜、苦瓜、薏米、丝瓜、芹菜',
+            '忌口：辛辣燥热食物（辣椒、烧烤）、油腻煎炸',
+            '食疗方：薏米冬瓜汤、绿豆百合粥'
+        ],
+        productRecommendation: {
+            basic: '基础款 + 风热湿痹型药芯（低温档使用）',
+            premium: '升级款智能温控 + 风热湿痹型药芯（可精确控温）',
+            price: '¥99-¥199'
+        }
+    }
+};
+
+// ========================================
+// 导航与页面切换
+// ========================================
+function showSection(sectionId) {
+    // 隐藏所有section
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    
+    // 显示目标section
+    const target = document.getElementById(sectionId);
+    if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // 更新导航状态
+    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+    const activeLink = document.querySelector(`.nav-link[onclick="showSection('${sectionId}')"]`);
+    if (activeLink) activeLink.classList.add('active');
+    
+    // 关闭移动端菜单
+    document.querySelector('.nav-links').classList.remove('show');
+}
+
+function toggleMobileMenu() {
+    document.querySelector('.nav-links').classList.toggle('show');
+}
+
+// 滚动监听 - 导航栏样式变化
+window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});
+
+// ========================================
+// 步骤控制
+// ========================================
+function goToStep(stepNum) {
+    // 验证当前步骤必填项
+    if (stepNum > AppState.currentStep) {
+        if (!validateCurrentStep()) return;
+    }
+    
+    // 更新步骤指示器
+    document.querySelectorAll('.step').forEach((step, idx) => {
+        const stepNumber = idx + 1;
+        step.classList.remove('active', 'completed');
+        if (stepNumber < stepNum) {
+            step.classList.add('completed');
+        } else if (stepNumber === stepNum) {
+            step.classList.add('active');
+        }
+    });
+    
+    // 切换步骤内容
+    document.querySelectorAll('.test-step').forEach(s => s.classList.remove('test-step-active'));
+    const targetStep = document.getElementById(`step${stepNum}`);
+    if (targetStep) {
+        targetStep.classList.add('test-step-active');
+    }
+    
+    AppState.currentStep = stepNum;
+    
+    // 滚动到顶部
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function validateCurrentStep() {
+    switch (AppState.currentStep) {
+        case 1:
+            const name = document.getElementById('userName').value.trim();
+            if (!name) {
+                alert('请输入您的姓名');
+                return false;
+            }
+            const gender = document.querySelector('input[name="gender"]:checked');
+            if (!gender) {
+                alert('请选择您的性别');
+                return false;
+            }
+            const age = document.getElementById('userAge').value;
+            if (!age) {
+                alert('请选择您的年龄段');
+                return false;
+            }
+            // 保存用户信息
+            AppState.userInfo = {
+                name: name,
+                gender: gender.value,
+                age: age,
+                region: document.getElementById('userRegion').value || 'chongqing',
+                bodyParts: Array.from(document.querySelectorAll('input[name="bodyPart"]:checked')).map(el => el.value)
+            };
+            return true;
+            
+        case 2:
+            // 检查是否至少回答了部分问题
+            const answered = document.querySelectorAll('.q-options input:checked').length;
+            if (answered < 10) {
+                if (!confirm('您还有较多题目未作答，是否继续提交？\n建议尽量完整填写以获得更准确的结果。')) {
+                    return false;
+                }
+            }
+            collectSymptomScores();
+            return true;
+            
+        case 3:
+            collectLifestyleData();
+            return true;
+            
+        default:
+            return true;
+    }
+}
+
+// ========================================
+// 症状评分收集
+// ========================================
+function collectSymptomScores() {
+    const scores = { ganshen: 0, fenghan: 0, xueyu: 0, fengre: 0 };
+    let ganshenYangScore = 0;
+    let ganshenYinScore = 0;
+    
+    // 肝肾亏虚证 (gs1-gs7)
+    for (let i = 1; i <= 7; i++) {
+        const val = getRadioValue(`gs${i}`);
+        if (val) scores.ganshen += parseInt(val);
+    }
+    
+    // 肝肾亏虚亚型
+    const gsYangVal = getRadioValue('gs_yang');
+    const gsYinVal = getRadioValue('gs_yin');
+    if (gsYangVal) ganshenYangScore = parseInt(gsYangVal);
+    if (gsYinVal) ganshenYinScore = parseInt(gsYinVal);
+    
+    // 风寒湿痹证 (fh1-fh6)
+    for (let i = 1; i <= 6; i++) {
+        const val = getRadioValue(`fh${i}`);
+        if (val) scores.fenghan += parseInt(val);
+    }
+    
+    // 瘀血痹阻证 (xy1-xy5)
+    for (let i = 1; i <= 5; i++) {
+        const val = getRadioValue(`xy${i}`);
+        if (val) scores.xueyu += parseInt(val);
+    }
+    
+    // 风热湿痹证 (fr1-fr6)
+    for (let i = 1; i <= 6; i++) {
+        const val = getRadioValue(`fr${i}`);
+        if (val) scores.fengre += parseInt(val);
+    }
+    
+    AppState.symptomScores = {
+        ...scores,
+        ganshenYang: ganshenYangScore,
+        ganshenYin: ganshenYinScore
+    };
+}
+
+function getRadioValue(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : null;
+}
+
+// ========================================
+// 生活习惯数据收集
+// ========================================
+function collectLifestyleData() {
+    const data = {};
+    
+    // 饮食
+    data.dietTaste = getRadioValue('diet_taste');
+    data.dietFoods = Array.from(document.querySelectorAll('input[name="diet_food"]:checked')).map(el => el.value);
+    
+    // 作息
+    data.sleepTime = getRadioValue('sleep_time');
+    data.sleepQuality = getRadioValue('sleep_quality');
+    
+    // 运动
+    data.exercise = getRadioValue('exercise');
+    data.workType = getRadioValue('work_type');
+    
+    // 环境
+    data.humidity = getRadioValue('humidity');
+    data.heating = getRadioValue('heating');
+    
+    AppState.lifestyleData = data;
+}
+
+// ========================================
+// 核心算法：体质辨识判定
+// ========================================
+function calculateResult() {
+    if (!validateCurrentStep()) return;
+    
+    const s = AppState.symptomScores;
+    
+    // 归一化分数（转换为百分比）
+    const maxGanshen = 7 * 5; // 7题 × 5分
+    const maxFenghan = 6 * 5;
+    const maxXueyu = 5 * 5;
+    const maxFengre = 6 * 5;
+    
+    const normalized = {
+        ganshen: Math.round((s.ganshen / maxGanshen) * 100),
+        fenghan: Math.round((s.fenghan / maxFenghan) * 100),
+        xueyu: Math.round((s.xueyu / maxXueyu) * 100),
+        fengre: Math.round((s.fengre / maxFengre) * 100)
+    };
+    
+    // 找出主要证型和次要证型
+    const sortedPatterns = Object.entries(normalized).sort((a, b) => b[1] - a[1]);
+    const primaryPattern = sortedPatterns[0][0];
+    const primaryScore = sortedPatterns[0][1];
+    const secondaryPattern = sortedPatterns[1][0] && sortedPatterns[1][1] > 30 ? sortedPatterns[1][0] : null;
+    
+    // 判断肝肾亏虚的亚型
+    let primarySubtype = null;
+    if (primaryPattern === 'ganshen') {
+        if (s.ganshenYang >= 4 && s.ganshenYang > s.ganshenYin) {
+            primarySubtype = 'yang';
+        } else if (s.ganshenYin >= 4 && s.ganshenYin > s.ganshenYang) {
+            primarySubtype = 'yin';
+        } else if (s.ganshenYang === s.ganshenYin && s.ganshenYang >= 3) {
+            primarySubtype = 'mixed'; // 阴阳两虚
+        }
+    }
+    
+    // 综合判断：结合生活习惯调整
+    const adjustedResult = adjustWithLifestyle(primaryPattern, normalized, primarySubtype);
+    
+    AppState.result = {
+        primary: adjustedResult.primary,
+        secondary: secondaryPattern,
+        subtype: adjustedResult.subtype,
+        scores: normalized,
+        rawScores: s,
+        timestamp: new Date().toLocaleString()
+    };
+    
+    // 渲染结果页面
+    renderResult();
+    
+    // 切换到结果页
+    goToStep(4);
+}
+
+// 结合生活习惯微调结果
+function adjustWithLifestyle(primary, scores, subtype) {
+    const life = AppState.lifestyleData;
+    let adjustedPrimary = primary;
+    let adjustedSubtype = subtype;
+    
+    // 高湿度环境 → 增加风寒湿痹/风热湿痹权重
+    if (life.humidity === 'very_humid' || life.humidity === 'humid') {
+        if (scores.fenghan > 25 || scores.fengre > 25) {
+            if ((scores.fenghan + scores.fengre) > scores[primary] * 0.8) {
+                // 如果环境因素影响大，考虑混合证型
+            }
+        }
+    }
+    
+    // 重庆地区特殊处理
+    if (AppState.userInfo.region === 'chongqing') {
+        // 重庆高湿环境，风寒湿痹权重略增
+    }
+    
+    // 工作性质影响
+    if (life.workType === 'outdoor' || life.workType === 'physical') {
+        // 户外/体力劳动者更容易出现风寒湿痹
+    }
+    
+    // 饮食偏好影响
+    if (life.dietTaste === 'cold') {
+        // 喜食生冷 → 可能增加阳虚倾向
+        if (primary === 'ganshen' && !adjustedSubtype) {
+            adjustedSubtype = 'yang';
+        }
+    }
+    if (life.dietTaste === 'spicy' || life.dietTaste === 'greasy') {
+        // 偏辣/油腻 → 可能增加湿热倾向
+    }
+    
+    return { primary: adjustedPrimary, subtype: adjustedSubtype };
+}
+
+// ========================================
+// 结果渲染
+// ========================================
+function renderResult() {
+    const r = AppState.result;
+    const pk = PatternKnowledge[r.primary];
+    const container = document.getElementById('resultContainer');
+    
+    // 构建主证型名称
+    let primaryFullName = pk.name;
+    if (r.subtype && pk.subtypes) {
+        if (r.subtype === 'mixed') {
+            primaryFullName += '（阴阳两虚）';
+        } else {
+            primaryFullName += `（${pk.subtypes[r.subtype].name}）`;
+        }
+    }
+    
+    container.innerHTML = `
+        <div class="result-header">
+            <div class="result-badge">📋 辨识报告 · ${r.timestamp}</div>
+            <div class="result-title">${AppState.userInfo.name}，您好！</div>
+            <div class="result-subtitle">基于您的症状评估与生活习惯分析</div>
+        </div>
+        
+        <div class="result-main">
+            <!-- 主要证型结果 -->
+            <div class="result-card">
+                <h3>🎯 辨识结论</h3>
+                <div class="primary-result">
+                    <div class="primary-result-icon">${pk.icon}</div>
+                    <div class="primary-result-name">${primaryFullName}</div>
+                    <div class="primary-result-desc">${pk.description}</div>
+                </div>
+                ${r.secondary ? `<p style="text-align:center;margin-top:12px;font-size:14px;color:var(--text-muted);">
+                    兼见 <strong style="color:${PatternKnowledge[r.secondary].color}">${PatternKnowledge[r.secondary].name}</strong> 表现
+                </p>` : ''}
+                
+                ${renderSubtypeDetail(r.primary, r.subtype)}
+            </div>
+            
+            <!-- 各证型得分 -->
+            <div class="result-card">
+                <h3>📊 证型得分分布</h3>
+                ${renderScoreBars(r.scores)}
+            </div>
+            
+            <!-- 产品推荐 -->
+            <div class="recommendation-card">
+                <h3>💡 个性化调理方案与产品推荐</h3>
+                ${renderRecommendation(r)}
+            </div>
+            
+            <!-- 养生建议 -->
+            <div class="result-card">
+                <h3>🌿 养生调理建议</h3>
+                ${renderLifestyleTips(r.primary, r.subtype)}
+            </div>
+        </div>
+        
+        <div class="result-actions">
+            <button class="btn-primary" onclick="showSection('products')">查看匹配产品 →</button>
+            <button class="btn-secondary" onclick="resetTest()">重新测试</button>
+        </div>
+    `;
+    
+    // 动画效果：延迟填充进度条
+    setTimeout(() => {
+        document.querySelectorAll('.score-bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+        });
+    }, 300);
+}
+
+function renderScoreBars(scores) {
+    const patternNames = {
+        ganshen: '肝肾亏虚证',
+        fenghan: '风寒湿痹证',
+        xueyu: '瘀血痹阻证',
+        fengre: '风热湿痹证'
+    };
+    
+    return Object.entries(scores).map(([key, value]) => `
+        <div class="score-bar-container">
+            <div class="score-bar-label">
+                <span class="score-bar-name">${patternNames[key]}</span>
+                <span class="score-bar-value">${value}%</span>
+            </div>
+            <div class="score-bar-track">
+                <div class="score-bar-fill ${key}-fill" data-width="${value}%" style="width:0%"></div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderSubtypeDetail(patternKey, subtype) {
+    const pk = PatternKnowledge[patternKey];
+    if (!pk.subtypes || !subtype) return '';
+    
+    const st = pk.subtypes[subtype];
+    if (!st) return '';
+    
+    return `
+        <div style="margin-top:16px;padding:16px;background:var(--bg-secondary);border-radius:var(--radius);">
+            <h4 style="font-size:15px;color:${pk.color};margin-bottom:8px;">【${st.name}特征】</h4>
+            <ul style="list-style:none;padding:0;">
+                ${st.symptoms.map(s => `<li style="padding:3px 0;font-size:13px;color:var(--text-secondary);">• ${s}</li>`).join('')}
+            </ul>
+            <p style="margin-top:10px;font-size:13px;"><strong>治则：</strong>${st.treatment}</p>
+            <p style="font-size:13px;"><strong>推荐药材：</strong>${st.medicine}</p>
+        </div>
+    `;
+}
+
+function renderRecommendation(result) {
+    const pk = PatternKnowledge[result.primary];
+    const rec = pk.productRecommendation;
+    
+    return `
+        <div class="rec-product">
+            <div class="rec-product-icon">🧴</div>
+            <div class="rec-product-info">
+                <h4>推荐方案：${rec.basic}</h4>
+                <p>根据您的${pk.name}特点，推荐使用对应的专属药芯配方</p>
+            </div>
+            <div class="rec-price">${rec.price}</div>
+        </div>
+        
+        <ul class="tips-list">
+            <li><strong>核心功效：</strong>${pk.description.substring(0, 40)}...</li>
+            <li><strong>使用建议：</strong>每日1-2次，每次20-30分钟，持续使用2-4周可见改善</li>
+            <li><strong>药芯更换：</strong>每片药芯建议使用5-7次后更换，保持药效</li>
+            <li><strong>注意事项：</strong>急性损伤期48小时内不宜热敷；皮肤破损处避免接触</li>
+            <li><strong>超值套餐：</strong>护膝主机 + 任意2包药芯 = ¥159（立省¥49起）</li>
+        </ul>
+    `;
+}
+
+function renderLifestyleTips(patternKey, subtype) {
+    const pk = PatternKnowledge[patternKey];
+    
+    return `
+        <div style="margin-bottom:20px;">
+            <h4 style="color:${pk.color};font-size:16px;margin-bottom:10px;">🏠 生活起居</h4>
+            <ul class="tips-list">
+                ${pk.lifestyleTips.map(tip => `<li>${tip}</li>`).join('')}
+            </ul>
+        </div>
+        
+        <div style="margin-bottom:20px;">
+            <h4 style="color:${pk.color};font-size:16px;margin-bottom:10px;">🍲 饮食调理</h4>
+            <ul class="tips-list">
+                ${pk.dietTips.map(tip => `<li>${tip}</li>`).join('')}
+            </ul>
+        </div>
+        
+        <div>
+            <h4 style="color:${pk.color};font-size:16px;margin-bottom:10px;">🧘 运动康复</h4>
+            <ul class="tips-list">
+                <li>推荐低冲击有氧运动：游泳、骑自行车、太极拳、八段锦</li>
+                <li>避免深蹲、爬山、跪姿等增加膝关节负荷的动作</li>
+                <li>运动前充分热身，运动后做好拉伸放松</li>
+                <li>配合膝适圈热敷护膝使用，效果更佳</li>
+            </ul>
+        </div>
+    `;
+}
+
+// ========================================
+// 重置测试
+// ========================================
+function resetTest() {
+    AppState.currentStep = 1;
+    AppState.userInfo = {};
+    AppState.symptomScores = {};
+    AppState.lifestyleData = {};
+    AppState.result = null;
+    
+    // 清空表单
+    document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+    document.querySelectorAll('select').forEach(el => el.value = '');
+    document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+    document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+    
+    // 重置步骤到第一步
+    goToStep(1);
+}
+
+// ========================================
+// 产品中心Tab切换
+// ========================================
+function switchProductTab(tabId) {
+    // 切换按钮状态
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    // 切换内容
+    document.querySelectorAll('.product-tab-content').forEach(content => content.classList.remove('active'));
+    document.getElementById(`tab-${tabId}`).classList.add('active');
+}
+
+// ========================================
+// 养生知识筛选
+// ========================================
+function filterKnowledge(category) {
+    // 更新按钮状态
+    document.querySelectorAll('.kc-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    // 筛选卡片
+    document.querySelectorAll('.knowledge-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+            card.style.display = '';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+// ========================================
+// 证型详情弹窗
+// ========================================
+function showPatternDetail(patternKey) {
+    const pk = PatternKnowledge[patternKey];
+    const modal = document.getElementById('patternModal');
+    const body = document.getElementById('modalBody');
+    
+    let subtypeHtml = '';
+    if (pk.subtypes) {
+        subtypeHtml = `
+            <h3>分型辨析</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+                ${Object.entries(pk.subtypes).map(([key, st]) => `
+                    <div style="padding:16px;background:var(--bg-secondary);border-radius:var(--radius);border-left:4px solid ${pk.color};">
+                        <h4 style="color:${pk.color};margin-bottom:8px;">${st.name}</h4>
+                        <p style="font-size:14px;"><strong>典型表现：</strong></p>
+                        <ul style="padding-left:18px;">
+                            ${st.symptoms.map(s => `<li style="font-size:13px;">${s}</li>`).join('')}
+                        </ul>
+                        <p style="font-size:14px;margin-top:8px;"><strong>治则：</strong>${st.treatment}</p>
+                        <p style="font-size:13px;"><strong>常用药材：</strong>${st.medicine}</p>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+    
+    body.innerHTML = `
+        <div style="text-align:center;margin-bottom:24px;">
+            <span style="font-size:56px;">${pk.icon}</span>
+            <h2 style="margin-top:12px;color:${pk.color};">${pk.name}</h2>
+        </div>
+        
+        <h3>证候概述</h3>
+        <p>${pk.description}</p>
+        
+        ${subtypeHtml}
+        
+        <h3>常见症状</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+            ${pk.commonSymptoms.map(s => `
+                <span style="background:var(--bg-secondary);padding:6px 14px;border-radius:15px;font-size:14px;color:var(--text-secondary);">${s}</span>
+            `).join('')}
+        </div>
+        
+        <h3>生活调摄建议</h3>
+        <ul>
+            ${pk.lifestyleTips.map(tip => `<li>${tip}</li>`).join('')}
+        </ul>
+        
+        <h3>饮食调理建议</h3>
+        <ul>
+            ${pk.dietTips.map(tip => `<li>${tip}</li>`).join('')}
+        </ul>
+        
+        <h3>产品适配</h3>
+        <p><strong>推荐产品：</strong>${pk.productRecommendation.premium}</p>
+        <p><strong>参考价格：</strong>${pk.productRecommendation.price}</p>
+        
+        <div style="margin-top:28px;text-align:center;">
+            <button class="btn-primary" onclick="closeModal();showSection('test');">开始体质辨识 →</button>
+        </div>
+    `;
+    
+    modal.classList.add('show');
+}
+
+function closeModal() {
+    document.getElementById('patternModal').classList.remove('show');
+}
+
+// 点击遮罩关闭弹窗
+document.getElementById('patternModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+// ESC键关闭弹窗
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+});
+
+// ========================================
+// 页面初始化
+// ========================================
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🌿 膝适圈 - 中医体质辨识系统已加载');
+    console.log('☯ 补益肝肾 · 温经散寒 · 祛湿通络');
+});
+</script>
+</body>
+</html>
